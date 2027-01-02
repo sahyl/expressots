@@ -695,6 +695,52 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
 
+  packages/jwt:
+    dependencies:
+      jose:
+        specifier: ^6.2.12
+        version: 6.3.1
+    devDependencies:
+      '@eslint/js':
+        specifier: 10.0.1
+        version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
+      '@expressots/core':
+        specifier: workspace:*
+        version: link:../core
+      '@jest/globals':
+        specifier: 30.5.2
+        version: 30.5.2
+      '@types/jest':
+        specifier: 30.0.0
+        version: 30.0.0
+      '@types/node':
+        specifier: 20.19.43
+        version: 20.19.43
+      eslint:
+        specifier: 10.17.0
+        version: 10.17.0(jiti@2.7.0)
+      eslint-config-prettier:
+        specifier: 10.2.0
+        version: 10.2.0(eslint@10.17.0(jiti@2.7.0))
+      globals:
+        specifier: 17.15.1
+        version: 17.15.1
+      jest:
+        specifier: 30.5.2
+        version: 30.5.2(@types/node@20.19.43)(ts-node@10.9.2(@types/node@20.19.43)(typescript@5.9.3))
+      prettier:
+        specifier: ^3.10.3
+        version: 3.10.3
+      ts-jest:
+        specifier: 29.4.16
+        version: 29.4.16(@babel/core@7.29.7)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7))(jest-util@30.5.1)(jest@30.5.2(@types/node@20.19.43)(ts-node@10.9.2(@types/node@20.19.43)(typescript@5.9.3)))(typescript@5.9.3)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      typescript-eslint:
+        specifier: 8.77.0
+        version: 8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@5.9.3)
+
   packages/micro:
     devDependencies:
       '@eslint/js':
@@ -4199,6 +4245,9 @@ packages:
 
   jose@6.2.4:
     resolution: {integrity: sha512-N8acGzVsQy6M/fjFcxtysNc4Q379TcM5dM/qKkNtsHFji88yANnXTr7BLeP75iPnFwBfQzM/jg2BZ9+HZrHCZA==}
+
+  jose@6.3.1:
+    resolution: {integrity: sha512-mk93iX+xGxYGLrE4ClUZQ7ejfBIr6BO8ZZJ0/sFHlMAA1lJJRkVTN1eOOf+OWHvX6d0yEAixxyPOE7P6oZhOEg==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -9734,6 +9783,8 @@ snapshots:
   jju@1.4.0: {}
 
   jose@6.2.4: {}
+
+  jose@6.3.1: {}
 
   js-tokens@4.0.0: {}
 

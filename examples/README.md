@@ -34,7 +34,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Some examples need more, such as a database: see the README of each.
+[Example 02](./02-jwt-authentication/README.md) uses the private JWT package. Run it from a checkout with `pnpm pack:local --link` as its README describes. Some examples need a database.
 
 ## Test all examples
 
@@ -44,7 +44,7 @@ In this folder:
 ./scripts/test-all.sh
 ```
 
-It leaves out the tests that need a database.
+It leaves out the tests that need a database and skips 02 until you have installed it locally.
 
 ## Documentation
 

@@ -4,10 +4,13 @@ Register and sign in with a password, and get a JWT that says who is calling.
 
 ## Run
 
-Node.js 22.9.0 or newer.
+Node.js 22.9.0 or newer. [`@expressots/jwt`](../../packages/jwt/README.md) is private pending review. Its version in this example is for the local build and is unavailable on npm. From the root of the checkout, install a copy with the framework’s tarballs.
 
 ```bash
-npm install
+pnpm install
+cp -r examples/02-jwt-authentication ../jwt-authentication
+pnpm pack:local --link ../jwt-authentication --pm npm
+cd ../jwt-authentication
 cp .env.example .env
 # Give JWT_SECRET and DEMO_PASSWORD random values of your own
 sed -i.bak \
@@ -46,7 +49,7 @@ curl -i -X POST http://localhost:3000/api/auth/register \
 ## What it protects
 
 - **Every route needs a caller**, unless it is marked `public: true`.
-- **A token lasts 15 minutes** and is accepted only with the algorithm HS256 and the audience `access`. When you sign a token for something else, such as a password reset, give it another audience: it then answers 401 here.
+- **A token lasts 15 minutes** and must use HS256, issuer `example-02`, audience `access`, type `at+jwt` and purpose `access`. The authenticator looks up the account by subject on each guarded request so changes to roles and permissions apply immediately. When you sign a token for something else, such as a password reset, give it another audience: it then answers 401 here.
 - **A login does not tell who has an account.** A wrong password and an unknown address get the same 401, after the same work. Registering an address that is taken answers 409, which does tell: hiding that needs a confirmation by email.
 - **A new account needs an email address** of at most 254 characters, **and a password** of 12 to 128. `Me@example.com` and `me@example.com` are one account.
 - **Passwords are stored as scrypt hashes**, each with its own salt. Node.js computes them on other threads, so other requests do not wait.
@@ -54,15 +57,15 @@ curl -i -X POST http://localhost:3000/api/auth/register \
 
 ## Files
 
-| File                            | What it does                                                 |
-| ------------------------------- | ------------------------------------------------------------ |
-| `src/env.ts`                    | Checks the environment at the start                          |
-| `src/auth/jwt.authenticator.ts` | Signs the tokens, and finds the caller of a request          |
-| `src/auth/auth.controller.ts`   | `register` and `login`                                       |
-| `src/auth/password.ts`          | Hashes a password, and compares one with a hash              |
-| `src/users/user.controller.ts`  | `/users/me`, a route that needs a caller                     |
-| `src/users/user.repository.ts`  | The accounts, in memory: gone after a restart                |
-| `src/app.ts`                    | Names the authenticator, and closes every route with a guard |
+| File                           | What it does                                                  |
+| ------------------------------ | ------------------------------------------------------------- |
+| `src/env.ts`                   | Checks the environment at the start                           |
+| `src/auth/jwt.options.ts`      | Configures `@expressots/jwt` and looks up the current account |
+| `src/auth/auth.controller.ts`  | `register` and `login`                                        |
+| `src/auth/password.ts`         | Hashes a password, and compares one with a hash               |
+| `src/users/user.controller.ts` | `/users/me`, a route that needs a caller                      |
+| `src/users/user.repository.ts` | The accounts, in memory: gone after a restart                 |
+| `src/app.ts`                   | Names the authenticator, and closes every route with a guard  |
 
 ## Tests
 

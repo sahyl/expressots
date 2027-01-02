@@ -12,6 +12,12 @@ for dir in "$ROOT"/[0-9][0-9]-*; do
   name="$(basename "$dir")"
   echo "======== $name ========"
 
+  # Until @expressots/jwt is published, install this example from a checkout.
+  if [ "$name" = "02-jwt-authentication" ] && [ ! -d "$dir/node_modules" ]; then
+    echo "SKIP: $name (@expressots/jwt is not on npm yet, see the example README)"
+    continue
+  fi
+
   cd "$dir"
 
   if [ ! -d node_modules ]; then

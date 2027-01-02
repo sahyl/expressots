@@ -984,6 +984,16 @@ const ROOT = path.resolve(
   "../..",
 );
 
+test("JWT follows core releases while private", () => {
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+  const config = read(".changeset/config.json");
+  const core = read("packages/core/package.json");
+  const jwt = read("packages/jwt/package.json");
+  assert.ok(config.fixed.some(group => group.includes(core.name) && group.includes(jwt.name)));
+  if (jwt.private) assert.equal(config.privatePackages.version, true);
+  assert.equal(jwt.version, core.version);
+});
+
 /** The scripts that `pnpm publish` runs, in its order (10.14, publish.js). */
 const PUBLISH_SCRIPTS = [
   "prepublishOnly",

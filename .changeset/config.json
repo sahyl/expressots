@@ -10,6 +10,7 @@
       "@expressots/adapter-express",
       "@expressots/micro",
       "@expressots/auth",
+      "@expressots/jwt",
       "@expressots/cli",
       "@expressots/studio",
       "@expressots/studio-agent"

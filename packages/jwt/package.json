@@ -1,0 +1,90 @@
+{
+  "name": "@expressots/jwt",
+  "version": "5.1.0",
+  "description": "ExpressoTS JWT signing, verification, Bearer authentication and refresh rotation",
+  "author": "ExpressoTS Team",
+  "main": "./lib/cjs/index.js",
+  "types": "./lib/cjs/types/index.d.ts",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/esm/types/index.d.ts",
+        "default": "./lib/esm/index.mjs"
+      },
+      "require": {
+        "types": "./lib/cjs/types/index.d.ts",
+        "default": "./lib/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "lib/**/*",
+    "README.md",
+    "LICENSE.md",
+    "CHANGELOG.md",
+    "SECURITY_REVIEW.md"
+  ],
+  "license": "MIT",
+  "homepage": "https://expresso-ts.com",
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/expressots"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/expressots/expressots.git",
+    "directory": "packages/jwt"
+  },
+  "bugs": {
+    "url": "https://github.com/expressots/expressots/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "expressots",
+    "jwt",
+    "authentication",
+    "jwks",
+    "typescript"
+  ],
+  "scripts": {
+    "clean": "node scripts/rm.js lib",
+    "copy": "node scripts/copy.js README.md CHANGELOG.md lib",
+    "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run copy",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build:esm": "node scripts/build-esm.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --watch",
+    "coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --coverage",
+    "format": "prettier --write \"src/**/*.ts\" \"test/*.ts\" --cache",
+    "lint": "tsc -p tsconfig.test.json && eslint \"src/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@expressots/core": "workspace:*",
+    "@types/jest": "30.0.0",
+    "@types/node": "20.19.43",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.1",
+    "jest": "30.5.2",
+    "prettier": "^3.10.3",
+    "ts-jest": "29.4.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "@jest/globals": "30.5.2"
+  },
+  "peerDependencies": {
+    "@expressots/core": "workspace:^"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "jose": "^6.2.12"
+  },
+  "private": true
+}

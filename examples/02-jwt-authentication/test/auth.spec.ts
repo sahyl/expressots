@@ -57,7 +57,9 @@ describe("the environment", () => {
 
 describe("the token", () => {
     const sign = (options: jwt.SignOptions, secret = env.JWT_SECRET) =>
-        jwt.sign({}, secret, {
+        jwt.sign({ token_use: "access" }, secret, {
+            issuer: "example-02",
+            header: { alg: options.algorithm ?? "HS256", typ: "at+jwt" },
             subject: test.app.get(UserRepository).findByEmail(EMAIL)?.id,
             audience: "access",
             expiresIn: "15m",
@@ -81,6 +83,19 @@ describe("the token", () => {
             .expectHeader("www-authenticate", "Bearer")
             .expectHeader("cache-control", "no-store")
             .execute();
+    });
+
+    it("reads current roles on every request with the same token", async () => {
+        const user = test.app.get(UserRepository).findByEmail(EMAIL)!;
+        const token = sign({});
+        const before = user.roles;
+        try {
+            user.roles = ["editor"];
+            const updated = await me(token).expectStatus(200).execute();
+            expect(updated.body.roles).toEqual(["editor"]);
+        } finally {
+            user.roles = before;
+        }
     });
 
     it.each<[string, () => string]>([

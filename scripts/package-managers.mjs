@@ -68,8 +68,8 @@ const start = (program, args, cwd, env) =>
 
 export const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 
-/** Pack every public package. Returns its name -> `file:` address. */
-export async function packWorkspace(dest) {
+/** Pack public packages and any private ones requested by the examples. Returns its name -> `file:` address. */
+export async function packWorkspace(dest, requested = new Set()) {
   const packages = ["packages", "apps"]
     .flatMap((group) =>
       fs
@@ -78,7 +78,11 @@ export async function packWorkspace(dest) {
     )
     .filter((dir) => fs.existsSync(path.join(dir, "package.json")))
     .map((dir) => ({ dir, pkg: readJson(path.join(dir, "package.json")) }))
-    .filter(({ pkg }) => pkg.name.startsWith("@expressots/") && !pkg.private);
+    .filter(
+      ({ pkg }) =>
+        pkg.name.startsWith("@expressots/") &&
+        (!pkg.private || requested.has(pkg.name)),
+    );
 
   const packed = {};
   for (const { dir, pkg } of packages) {

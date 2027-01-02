@@ -8,7 +8,7 @@ import {
 import { rateLimit } from "@expressots/micro/node";
 import { z } from "zod";
 import { UserRepository } from "../users/user.repository";
-import { JwtAuthenticator } from "./jwt.authenticator";
+import { JwtProvider } from "@expressots/jwt";
 import { NO_USER_HASH, verifyPassword } from "./password";
 
 // Addresses are kept in small letters: Me@… and me@… are one account.
@@ -30,7 +30,7 @@ type Registration = z.infer<typeof Registration>;
 @controller("/auth")
 export class AuthController {
     private readonly users = inject(UserRepository);
-    private readonly tokens = inject(JwtAuthenticator);
+    private readonly tokens = inject(JwtProvider);
 
     // 20 requests a minute for each client, then 429.
     @POST("/register", {
@@ -64,6 +64,6 @@ export class AuthController {
         );
         if (!user || !matches)
             throw new AppError("Invalid credentials", StatusCode.Unauthorized);
-        return { accessToken: this.tokens.sign(user) };
+        return { accessToken: await this.tokens.signAccessToken(user.id) };
     }
 }

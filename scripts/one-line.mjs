@@ -413,7 +413,12 @@ async function main() {
 
   const dest = fs.mkdtempSync(path.join(os.tmpdir(), "expressots-line-"));
   console.log(`Projects and tarballs: ${dest}`);
-  await packWorkspace(dest);
+  const examples = values.examples ? projectsIn("examples") : [];
+  // Examples may use a package before its first release, as in pack:local --link.
+  const requested = new Set(
+    examples.flatMap((dir) => Object.keys(dependenciesOf(dir))),
+  );
+  await packWorkspace(dest, requested);
   const registry = await serveTarballs(dest);
   const release = managers.includes("npm")
     ? await serveTarballs(await asRelease(dest), { withOlder: true })
@@ -422,7 +427,6 @@ async function main() {
   const before = release && installed(dest);
   before?.catch(() => {});
 
-  const examples = values.examples ? projectsIn("examples") : [];
   const queue = [
     ...managers.map((name) => [
       `${PROJECT} with the line, ${name}`,

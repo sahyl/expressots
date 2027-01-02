@@ -1,5 +1,5 @@
 import { controller, GET, requireAuth, type Principal } from "@expressots/core";
-import type { Account } from "../auth/jwt.authenticator";
+import type { Account } from "../auth/jwt.options";
 
 @controller("/users")
 export class UserController {
